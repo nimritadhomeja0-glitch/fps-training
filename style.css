@@ -1,0 +1,635 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+    background: #000;
+    color: #fff;
+    cursor: none;
+    user-select: none;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Game Arena Container */
+.game-arena {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    perspective: 1200px;
+    overflow: hidden;
+}
+
+/* Battlefield Background (Training Room) */
+.battlefield {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    transform-style: preserve-3d;
+    perspective: 1500px;
+}
+
+/* Walls */
+.wall {
+    position: absolute;
+    background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+    border: 2px solid #333;
+}
+
+.wall-back {
+    width: 120%;
+    height: 80%;
+    top: 10%;
+    left: -10%;
+    transform: rotateX(60deg) translateZ(-400px);
+    background: 
+        linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%),
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 50px,
+            rgba(255, 255, 255, 0.05) 50px,
+            rgba(255, 255, 255, 0.05) 52px
+        ),
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 50px,
+            rgba(255, 255, 255, 0.05) 50px,
+            rgba(255, 255, 255, 0.05) 52px
+        );
+}
+
+.wall-left {
+    width: 40%;
+    height: 100%;
+    left: 0;
+    transform: rotateY(-70deg) translateX(-50%);
+    background: linear-gradient(90deg, #1a1a1a 0%, #2a2a2a 100%);
+    border-right: 3px solid #444;
+}
+
+.wall-right {
+    width: 40%;
+    height: 100%;
+    right: 0;
+    transform: rotateY(70deg) translateX(50%);
+    background: linear-gradient(270deg, #1a1a1a 0%, #2a2a2a 100%);
+    border-left: 3px solid #444;
+}
+
+.floor {
+    position: absolute;
+    width: 120%;
+    height: 50%;
+    bottom: -20%;
+    left: -10%;
+    transform: rotateX(90deg) translateZ(200px);
+    background: 
+        repeating-linear-gradient(
+            90deg,
+            #2a2a2a 0px,
+            #2a2a2a 50px,
+            #1a1a1a 50px,
+            #1a1a1a 100px
+        ),
+        repeating-linear-gradient(
+            0deg,
+            #2a2a2a 0px,
+            #2a2a2a 50px,
+            #1a1a1a 50px,
+            #1a1a1a 100px
+        );
+}
+
+/* Enemy Container */
+.enemy-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    transform-style: preserve-3d;
+}
+
+/* Enemy Styling */
+.enemy {
+    position: absolute;
+    width: 80px;
+    height: 120px;
+    pointer-events: auto;
+    transform-style: preserve-3d;
+    transition: transform 0.1s ease-out;
+}
+
+/* Enemy Silhouette Shape */
+.enemy::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, 
+        #333 0%,
+        #444 20%,
+        #333 40%,
+        #222 60%,
+        #333 80%,
+        #222 100%
+    );
+    clip-path: polygon(
+        30% 0%,
+        70% 0%,
+        75% 15%,
+        85% 15%,
+        90% 25%,
+        85% 35%,
+        80% 50%,
+        75% 65%,
+        70% 80%,
+        65% 85%,
+        60% 90%,
+        40% 90%,
+        35% 85%,
+        30% 80%,
+        25% 65%,
+        20% 50%,
+        15% 35%,
+        10% 25%,
+        15% 15%,
+        25% 15%
+    );
+    border: 2px solid #555;
+    box-shadow: 
+        0 0 10px rgba(255, 0, 0, 0.3),
+        inset 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Enemy Head */
+.enemy::after {
+    content: '';
+    position: absolute;
+    width: 35%;
+    height: 25%;
+    top: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    border-radius: 50% 50% 40% 40%;
+    box-shadow: 
+        0 2px 5px rgba(0, 0, 0, 0.8),
+        inset 0 0 10px rgba(0, 0, 0, 0.5);
+    border: 1px solid #444;
+}
+
+/* Enemy Hit Animation */
+.enemy.hit {
+    animation: enemyHit 0.3s ease-out;
+}
+
+.enemy.hit::before,
+.enemy.hit::after {
+    background: #ff0000 !important;
+    box-shadow: 
+        0 0 30px #ff0000,
+        0 0 50px #ff0000 !important;
+}
+
+@keyframes enemyHit {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+
+/* Enemy Spawn Animation */
+.enemy.spawning {
+    animation: enemySpawn 0.5s ease-out;
+}
+
+@keyframes enemySpawn {
+    0% {
+        transform: scale(0) translateZ(0);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1) translateZ(0);
+        opacity: 1;
+    }
+}
+
+/* FPS Weapon View (Arm + Gun) */
+.weapon-view {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 400px;
+    height: 500px;
+    pointer-events: none;
+    transform-style: preserve-3d;
+    z-index: 100;
+}
+
+/* Arm */
+.arm {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+}
+
+.arm-upper {
+    position: absolute;
+    width: 60px;
+    height: 180px;
+    bottom: 200px;
+    left: 50%;
+    transform: translateX(-50%) rotateZ(-5deg) rotateX(10deg);
+    background: linear-gradient(90deg, 
+        #8b7355 0%,
+        #a0826d 20%,
+        #8b7355 40%,
+        #6b5d45 60%,
+        #8b7355 80%,
+        #a0826d 100%
+    );
+    border-radius: 30px 30px 20px 20px;
+    box-shadow: 
+        0 5px 15px rgba(0, 0, 0, 0.5),
+        inset 0 0 20px rgba(0, 0, 0, 0.3);
+    border: 2px solid #5a4a35;
+}
+
+.arm-lower {
+    position: absolute;
+    width: 50px;
+    height: 160px;
+    bottom: 140px;
+    left: 50%;
+    transform: translateX(-50%) rotateZ(-8deg) rotateX(15deg);
+    background: linear-gradient(90deg, 
+        #8b7355 0%,
+        #a0826d 25%,
+        #8b7355 50%,
+        #6b5d45 75%,
+        #8b7355 100%
+    );
+    border-radius: 25px;
+    box-shadow: 
+        0 5px 15px rgba(0, 0, 0, 0.5),
+        inset 0 0 20px rgba(0, 0, 0, 0.3);
+    border: 2px solid #5a4a35;
+}
+
+.hand {
+    position: absolute;
+    width: 70px;
+    height: 80px;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%) rotateZ(-10deg);
+}
+
+/* Gun */
+.gun {
+    position: absolute;
+    width: 250px;
+    height: 100px;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    transform-style: preserve-3d;
+    transition: transform 0.05s ease-out;
+}
+
+.gun.recoil {
+    animation: gunRecoil 0.2s ease-out;
+}
+
+@keyframes gunRecoil {
+    0% {
+        transform: translateX(-50%) translateY(0) rotateZ(0deg);
+    }
+    30% {
+        transform: translateX(-50%) translateY(-10px) rotateZ(-3deg);
+    }
+    100% {
+        transform: translateX(-50%) translateY(0) rotateZ(0deg);
+    }
+}
+
+.gun-body {
+    position: absolute;
+    width: 200px;
+    height: 50px;
+    background: linear-gradient(90deg, 
+        #1a1a1a 0%,
+        #2a2a2a 20%,
+        #1a1a1a 40%,
+        #0a0a0a 60%,
+        #1a1a1a 80%,
+        #2a2a2a 100%
+    );
+    border-radius: 10px;
+    box-shadow: 
+        0 5px 15px rgba(0, 0, 0, 0.8),
+        inset 0 0 20px rgba(0, 0, 0, 0.5),
+        inset 0 2px 5px rgba(255, 255, 255, 0.1);
+    border: 2px solid #333;
+}
+
+.gun-barrel {
+    position: absolute;
+    width: 180px;
+    height: 25px;
+    right: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: linear-gradient(90deg, 
+        #2a2a2a 0%,
+        #1a1a1a 50%,
+        #0a0a0a 100%
+    );
+    border-radius: 0 12px 12px 0;
+    box-shadow: 
+        0 2px 10px rgba(0, 0, 0, 0.8),
+        inset 0 0 15px rgba(0, 0, 0, 0.7);
+    border: 1px solid #111;
+}
+
+.gun-grip {
+    position: absolute;
+    width: 35px;
+    height: 60px;
+    left: 10px;
+    bottom: -15px;
+    background: linear-gradient(135deg, 
+        #1a1a1a 0%,
+        #2a2a2a 50%,
+        #1a1a1a 100%
+    );
+    border-radius: 5px;
+    box-shadow: 
+        0 3px 10px rgba(0, 0, 0, 0.8),
+        inset 0 0 15px rgba(0, 0, 0, 0.6);
+    border: 2px solid #0a0a0a;
+}
+
+.gun-sight {
+    position: absolute;
+    width: 3px;
+    height: 15px;
+    left: 50%;
+    top: -5px;
+    transform: translateX(-50%);
+    background: #ff0000;
+    box-shadow: 0 0 5px #ff0000;
+    border-radius: 2px;
+}
+
+/* Muzzle Flash */
+.muzzle-flash {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    opacity: 0;
+    z-index: 200;
+}
+
+.muzzle-flash.active {
+    animation: muzzleFlash 0.1s ease-out;
+}
+
+.muzzle-flash::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, 
+        #ffff00 0%,
+        #ff8800 30%,
+        #ff0000 60%,
+        transparent 100%
+    );
+    border-radius: 50%;
+    filter: blur(5px);
+}
+
+@keyframes muzzleFlash {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.5);
+    }
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.5);
+    }
+}
+
+/* Crosshair */
+.crosshair {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 30px;
+    height: 30px;
+    pointer-events: none;
+    z-index: 150;
+    transition: transform 0.1s ease-out;
+}
+
+/* Vertical line */
+.crosshair::before {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 30px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 
+        0 0 3px rgba(255, 255, 255, 0.8),
+        0 0 6px rgba(255, 255, 255, 0.5);
+}
+
+/* Horizontal line */
+.crosshair::after {
+    content: '';
+    position: absolute;
+    width: 30px;
+    height: 2px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 
+        0 0 3px rgba(255, 255, 255, 0.8),
+        0 0 6px rgba(255, 255, 255, 0.5);
+}
+
+/* Crosshair center dot */
+.crosshair-dot {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.9);
+}
+
+/* UI Overlay */
+.ui-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 300;
+}
+
+.ui-top {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.score-container,
+.timer-container {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 10px 20px;
+    border: 2px solid #fff;
+    border-radius: 5px;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-shadow: 
+        0 0 10px rgba(255, 255, 255, 0.8),
+        2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.label {
+    margin-right: 10px;
+    color: #aaa;
+}
+
+/* Menu Screen */
+.menu-screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: all;
+    z-index: 400;
+}
+
+.menu-screen.hidden {
+    display: none;
+}
+
+.menu-screen h1 {
+    font-size: 48px;
+    margin-bottom: 40px;
+    text-shadow: 
+        0 0 20px rgba(255, 0, 0, 0.8),
+        0 0 40px rgba(255, 0, 0, 0.5);
+    letter-spacing: 4px;
+}
+
+.menu-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.difficulty-selector h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #aaa;
+}
+
+.difficulty-buttons {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.difficulty-btn {
+    padding: 15px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    background: #1a1a1a;
+    color: #fff;
+    border: 2px solid #555;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+    letter-spacing: 1px;
+}
+
+.difficulty-btn:hover {
+    background: #2a2a2a;
+    border-color: #888;
+    transform: scale(1.05);
+}
+
+.difficulty-btn.active {
+    background: #ff0000;
+    border-color: #ff0000;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+}
+
+.start-btn {
+    padding: 20px 60px;
+    font-size: 24px;
+    font-weight: bold;
+    background: linear-gradient(135deg, #ff0000, #aa0000);
+    color: #fff;
+    border: 3px solid #fff;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+}
+
+.start-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 40px rgba(255, 0, 0, 0.8);
+}
+
+.start-btn:active {
+    transform: scale(1.05);
+}
+

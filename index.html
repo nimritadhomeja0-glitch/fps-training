@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FPS Training Arena</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Game UI Overlay -->
+    <div class="ui-overlay">
+        <div class="ui-top">
+            <div class="score-container">
+                <span class="label">SCORE:</span>
+                <span id="score">0</span>
+            </div>
+            <div class="timer-container">
+                <span class="label">TIME:</span>
+                <span id="timer">60</span>
+            </div>
+        </div>
+        
+        <div class="menu-screen" id="menuScreen">
+            <h1>FPS TRAINING ARENA</h1>
+            <div class="menu-content">
+                <div class="difficulty-selector">
+                    <h2>Select Difficulty</h2>
+                    <div class="difficulty-buttons">
+                        <button class="difficulty-btn active" data-difficulty="easy">EASY</button>
+                        <button class="difficulty-btn" data-difficulty="medium">MEDIUM</button>
+                        <button class="difficulty-btn" data-difficulty="hard">HARD</button>
+                    </div>
+                </div>
+                <button class="start-btn" id="startBtn">START GAME</button>
+            </div>
+        </div>
+
+        <!-- Crosshair -->
+        <div class="crosshair" id="crosshair">
+            <div class="crosshair-dot"></div>
+        </div>
+
+        <!-- Muzzle Flash Effect -->
+        <div class="muzzle-flash" id="muzzleFlash"></div>
+    </div>
+
+    <!-- Game Arena -->
+    <div class="game-arena" id="gameArena">
+        <!-- Battlefield Background -->
+        <div class="battlefield">
+            <div class="wall wall-back"></div>
+            <div class="wall wall-left"></div>
+            <div class="wall wall-right"></div>
+            <div class="floor"></div>
+            
+            <!-- Enemy spawn container -->
+            <div class="enemy-container" id="enemyContainer"></div>
+        </div>
+
+        <!-- FPS Weapon View (Arm + Gun) -->
+        <div class="weapon-view">
+            <div class="arm">
+                <div class="arm-upper"></div>
+                <div class="arm-lower">
+                    <div class="hand">
+                        <div class="gun" id="gun">
+                            <div class="gun-body">
+                                <div class="gun-barrel"></div>
+                                <div class="gun-grip"></div>
+                                <div class="gun-sight"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
